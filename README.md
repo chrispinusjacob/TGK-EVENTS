@@ -245,9 +245,7 @@ Current version: `1.0.0.0` (defined as `TGK_THEME_VERSION`)
 - View error logs in Admin Portal → Error Logs
 - Check API monitoring in Admin Portal → Monitoring
 
-## License
-
-This theme is proprietary software. All rights reserved.
+ 
 
 ## Support
 
