@@ -1,0 +1,154 @@
+.progress-container { 
+    background: linear-gradient(135deg, #1a1a2e, #16213e); 
+    border-radius: 16px; 
+    padding: clamp(1rem, 4vw, 2rem); 
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3); 
+    border: 1px solid rgba(255,255,255,0.1); 
+}
+
+.progress-header { 
+    text-align: center; 
+    margin-bottom: clamp(1rem, 4vw, 2rem); 
+}
+
+.progress-title { 
+    color: #ff9500; 
+    font-size: clamp(1rem, 3vw, 1.25rem); 
+    font-weight: 600; 
+    margin: 0 0 0.5rem 0; 
+}
+
+.progress-subtitle { 
+    color: rgba(255,255,255,0.7); 
+    font-size: clamp(0.8rem, 2vw, 0.9rem); 
+    margin: 0; 
+}
+
+.step-indicators { 
+    display: flex; 
+    justify-content: space-between; 
+    margin-bottom: 1.5rem; 
+    position: relative; 
+}
+
+.step-indicators::before { 
+    content: ""; 
+    position: absolute; 
+    top: 20px; 
+    left: 5%; 
+    right: 5%; 
+    height: 2px; 
+    background: rgba(255,255,255,0.2); 
+    z-index: 1; 
+}
+
+.step { 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    position: relative; 
+    z-index: 2; 
+}
+
+.step-number { 
+    width: clamp(30px, 8vw, 40px); 
+    height: clamp(30px, 8vw, 40px); 
+    border-radius: 50%; 
+    background: rgba(255,255,255,0.1); 
+    color: rgba(255,255,255,0.5); 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    font-weight: 600; 
+    margin-bottom: 0.5rem; 
+    transition: all 0.3s ease; 
+    font-size: clamp(0.7rem, 2vw, 0.9rem); 
+}
+
+.step-label { 
+    color: rgba(255,255,255,0.5); 
+    font-size: clamp(0.6rem, 2vw, 0.8rem); 
+    font-weight: 500; 
+    text-align: center; 
+}
+
+.step.completed .step-number { background: #10b981; color: white; }
+.step.completed .step-label { color: #10b981; }
+.step.active .step-number { background: #f59e0b; color: white; animation: pulse 2s infinite; }
+.step.active .step-label { color: #f59e0b; }
+.step.error .step-number { background: #dc3545; color: white; }
+.step.error .step-label { color: #dc3545; }
+
+.progress-bar-wrapper { margin-bottom: 2rem; }
+.progress-info { display: flex; justify-content: space-between; margin-bottom: 0.5rem; }
+.progress-label { color: rgba(255,255,255,0.8); font-size: 0.8rem; font-weight: 500; }
+.progress-percentage { color: #ff9500; font-size: 0.8rem; font-weight: 600; }
+.progress-bar { background: rgba(255,255,255,0.1); height: 8px; border-radius: 4px; overflow: hidden; }
+
+.progress-fill { 
+    background: linear-gradient(90deg, #10b981, #f59e0b); 
+    height: 100%; 
+    width: 33%; 
+    border-radius: 4px; 
+    transition: width 1s ease; 
+    position: relative; 
+}
+
+.progress-fill::after { 
+    content: ""; 
+    position: absolute; 
+    top: 0; 
+    right: 0; 
+    width: 20px; 
+    height: 100%; 
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3)); 
+    animation: shimmer 2s infinite; 
+}
+
+.status-section { 
+    text-align: center; 
+    padding: clamp(1rem, 3vw, 1.5rem); 
+    background: rgba(245, 158, 11, 0.1); 
+    border-radius: 12px; 
+    border: 1px solid rgba(245, 158, 11, 0.2); 
+}
+
+.status-icon { margin-bottom: 1rem; }
+.status-icon i { color: #f59e0b; font-size: clamp(1.5rem, 4vw, 2rem); }
+.status-title { color: #f59e0b; margin: 0 0 0.5rem 0; font-weight: 600; font-size: clamp(0.9rem, 2.5vw, 1rem); }
+.status-description { color: rgba(255,255,255,0.7); font-size: clamp(0.75rem, 2vw, 0.85rem); margin: 0; }
+
+@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+@keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+
+@media (max-width: 1024px) {
+    .progress-container { padding: 1.5rem; }
+    .step-number { width: 35px; height: 35px; font-size: 0.8rem; }
+    .step-label { font-size: 0.75rem; }
+}
+
+@media (max-width: 768px) {
+    .progress-container { padding: 1rem; margin: 0 -0.5rem; }
+    .step-indicators { gap: 0.3rem; }
+    .step-number { width: 28px; height: 28px; font-size: 0.7rem; }
+    .step-label { font-size: 0.65rem; }
+    .progress-title { font-size: 1rem; }
+    .progress-subtitle { font-size: 0.8rem; }
+    .status-section { padding: 1rem; }
+    .status-icon i { font-size: 1.5rem; }
+    .status-title { font-size: 0.9rem; }
+    .status-description { font-size: 0.75rem; }
+}
+
+@media (max-width: 480px) {
+    .progress-container { padding: 0.8rem; margin: 0 -0.8rem; }
+    .step-indicators { gap: 0.2rem; }
+    .step-number { width: 24px; height: 24px; font-size: 0.6rem; }
+    .step-label { font-size: 0.55rem; line-height: 1.2; }
+    .progress-title { font-size: 0.9rem; }
+    .progress-subtitle { font-size: 0.7rem; }
+    .status-section { padding: 0.8rem; }
+    .status-icon i { font-size: 1.2rem; }
+    .status-title { font-size: 0.8rem; }
+    .status-description { font-size: 0.7rem; }
+}

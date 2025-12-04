@@ -1,0 +1,137 @@
+.track-event-page {
+    background: var(--aws-gray-bg);
+    padding: clamp(6rem, 10vh, 8rem) clamp(1rem, 3vw, 2rem) 4rem;
+    min-height: 100vh;
+}
+
+.track-card {
+    max-width: 600px;
+    margin: 0 auto;
+    background: var(--aws-card-bg);
+    border-radius: 12px;
+    box-shadow: var(--aws-shadow);
+    animation: fadeInUp 0.6s ease-out 0.2s both;
+}
+
+.track-card-body {
+    padding: clamp(1.5rem, 4vw, 3rem);
+}
+
+.track-header {
+    text-align: center;
+    margin-bottom: clamp(2rem, 5vw, 3rem);
+    animation: fadeInUp 0.6s ease-out 0.4s both;
+}
+
+.track-title {
+    color: var(--text-light);
+    font-size: clamp(1.8rem, 5vw, 2.5rem);
+    margin-bottom: 1rem;
+    background: linear-gradient(90deg, var(--aws-orange), var(--neon-purple));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.track-subtitle {
+    color: var(--text-muted);
+    font-size: clamp(0.9rem, 3vw, 1.1rem);
+}
+
+.track-form {
+    animation: fadeInUp 0.6s ease-out 0.6s both;
+}
+
+.form-group {
+    margin-bottom: 2rem;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--text-light);
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.track-input {
+    width: 100%;
+    padding: 15px;
+    background: var(--aws-darker);
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--text-white);
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+}
+
+.track-input:focus {
+    outline: none;
+    border-color: var(--aws-orange);
+    box-shadow: 0 0 0 3px rgba(255, 149, 0, 0.1);
+}
+
+.form-help {
+    color: var(--text-muted);
+    margin-top: 0.5rem;
+    display: block;
+    font-size: 0.875rem;
+}
+
+.form-submit {
+    text-align: center;
+    margin-top: 2rem;
+}
+
+.track-btn {
+    padding: 15px 30px;
+    font-size: 16px;
+    font-weight: 600;
+    background: var(--aws-orange);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.track-btn:hover {
+    background: var(--aws-orange-dark);
+    transform: translateY(-2px);
+}
+
+.track-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.track-results {
+    margin-top: 3rem;
+    display: none;
+    animation: fadeInUp 0.6s ease-out 0.8s both;
+}
+
+.track-results.show {
+    display: block;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
