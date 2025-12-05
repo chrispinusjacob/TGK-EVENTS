@@ -59,6 +59,33 @@ A modern WordPress theme for managing tech events and communities in Kenya. Buil
    - Generate SEO sitemap
    - Set up URL rewriting
 
+### Required Pages Setup
+
+After activating the theme, create the following pages in WordPress Admin → Pages → Add New:
+
+| Page Title | Slug |
+|------------|------|
+| Events | `events` |
+| Community | `community` |
+| Submit Event | `submit` |
+| Track Event | `track` |
+| Manage | `manage` |
+| Preferences | `preferences` |
+| Donate | `donate` |
+| Privacy Policy | `privacy` |
+| Terms of Service | `terms` |
+
+**Steps to create each page:**
+1. Go to WordPress Admin → Pages → Add New
+2. Enter the Page Title from the table above
+3. Set the slug (Permalink) to match the slug column
+4. Leave the Template as "Default Template"
+5. Click Publish
+
+**Note:** 
+- All pages use the Default Template - the theme automatically applies the correct template based on the page slug
+- The homepage uses `index.php` automatically and doesn't require a separate page creation
+
 ## URL Structure
 
 ### Public Pages
@@ -102,6 +129,15 @@ Once logged in to `/portal`:
 2. Access the Admin Portal at `/portal` (requires login)
 3. Configure categories in Admin Portal → Categories
 4. Set up email preferences in Admin Portal → Email Notifications
+
+### Testing Credentials
+
+For testing the live demo:
+- **URL**: http://52.207.235.153/manage
+- **Username**: test
+- **Password**: @1234
+
+Note: This is a demo environment for testing purposes only.
 
 ### Email Configuration
 
@@ -245,7 +281,9 @@ Current version: `1.0.0.0` (defined as `TGK_THEME_VERSION`)
 - View error logs in Admin Portal → Error Logs
 - Check API monitoring in Admin Portal → Monitoring
 
- 
+## License
+
+This theme is proprietary software. All rights reserved.
 
 ## Support
 
